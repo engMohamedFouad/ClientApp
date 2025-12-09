@@ -1,0 +1,31 @@
+<div class="card p-fluid">
+    <p-toast></p-toast>
+    <h2>Upload Asset</h2>
+
+    <div class="field">
+        <label for="title">Title</label>
+        <input pInputText id="title" [(ngModel)]="title" />
+    </div>
+
+    <div class="field">
+        <label for="description">Description</label>
+        <textarea pInputTextarea id="description" [(ngModel)]="description" rows="3"></textarea>
+    </div>
+
+    <div class="field">
+        <label>Category</label>
+        <p-dropdown [options]="categories" [(ngModel)]="selectedCategoryId" optionLabel="name" optionValue="id"
+            placeholder="Select Category" [showClear]="true" styleClass="w-full"></p-dropdown>
+    </div>
+
+    <div class="field">
+        <label>File</label>
+        <p-fileUpload mode="basic" chooseLabel="Select File" [auto]="false" (onSelect)="onFileSelect($event)"
+            accept="image/*,video/*,application/pdf">
+        </p-fileUpload>
+        <small *ngIf="selectedFile" class="block mt-2">Selected: {{ selectedFile.name }}</small>
+    </div>
+
+    <p-button label="Upload" icon="pi pi-upload" (onClick)="upload()" [loading]="loading"
+        [disabled]="!selectedFile || !title"></p-button>
+</div>

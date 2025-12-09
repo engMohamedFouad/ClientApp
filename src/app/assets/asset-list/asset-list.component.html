@@ -1,0 +1,47 @@
+<div class="card">
+    <p-toast></p-toast>
+    <p-confirmDialog></p-confirmDialog>
+
+    <div class="flex justify-content-between align-items-center mb-3">
+        <h2 class="m-0">Asset Library</h2>
+        <div class="flex align-items-center gaps-2">
+            <p-dropdown [options]="categories" [(ngModel)]="selectedCategoryId" optionLabel="name" optionValue="id"
+                placeholder="Filter by Category" (onChange)="onCategoryChange()" [showClear]="true"
+                styleClass="mr-2"></p-dropdown>
+            <p-button label="Upload New" icon="pi pi-plus" [routerLink]="['/assets/upload']"></p-button>
+        </div>
+    </div>
+
+    <p-table [value]="assets" [lazy]="true" (onLazyLoad)="loadAssets($event)" [paginator]="true" [rows]="pageSize"
+        [totalRecords]="totalRecords" [loading]="loading" [rowsPerPageOptions]="[10,25,50]">
+
+        <ng-template pTemplate="header">
+            <tr>
+                <th style="width: 50px">ID</th>
+                <th>Title</th>
+                <th>Content Type</th>
+                <th>Size (Bytes)</th>
+                <th>Actions</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-asset>
+            <tr>
+                <td>{{ asset.id }}</td>
+                <td>{{ asset.title }}</td>
+                <td>{{ asset.contentType }}</td>
+                <td>{{ asset.sizeBytes }}</td>
+                <td>
+                    <p-button icon="pi pi-eye" styleClass="p-button-rounded p-button-text p-button-info mr-2"
+                        (onClick)="viewAsset(asset.id)"></p-button>
+                    <p-button icon="pi pi-trash" styleClass="p-button-rounded p-button-text p-button-danger"
+                        (onClick)="deleteAsset(asset)"></p-button>
+                </td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+            <tr>
+                <td colspan="5">No assets found.</td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>

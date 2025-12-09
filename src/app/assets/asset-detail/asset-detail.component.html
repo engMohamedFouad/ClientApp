@@ -1,0 +1,67 @@
+<div class="card" *ngIf="asset">
+    <p-toast></p-toast>
+    <div class="flex justify-content-between align-items-center mb-4">
+        <h2>Asset Details</h2>
+        <div>
+            <p-button *ngIf="!editMode" label="Edit Metadata" icon="pi pi-pencil" (onClick)="toggleEdit()"
+                styleClass="p-button-outlined mr-2"></p-button>
+            <p-button *ngIf="editMode" label="Save" icon="pi pi-check" (onClick)="save()"
+                [loading]="loading"></p-button>
+            <p-button *ngIf="editMode" label="Cancel" icon="pi pi-times" (onClick)="toggleEdit()"
+                styleClass="p-button-text p-button-secondary"></p-button>
+            <p-button *ngIf="!editMode" label="Delete" icon="pi pi-trash" (onClick)="deleteAsset()"
+                styleClass="p-button-danger ml-2"></p-button>
+        </div>
+    </div>
+    <p-confirmDialog [style]="{width: '450px'}"></p-confirmDialog>
+
+    <div class="grid">
+        <div class="col-12 md:col-6">
+
+            <div class="surface-100 p-4 border-round flex align-items-center justify-content-center"
+                style="min-height: 300px">
+                <img *ngIf="asset.contentType.startsWith('image')" [src]="asset.filePath" [alt]="asset.title"
+                    class="max-w-full" style="max-height: 400px;" />
+                <div *ngIf="!asset.contentType.startsWith('image')" class="text-center">
+                    <i class="pi pi-file text-700 text-6xl mb-3"></i>
+                    <div class="text-xl">No Preview Available</div>
+                    <div class="text-600">{{ asset.contentType }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 md:col-6">
+            <div class="p-fluid">
+                <div class="field">
+                    <label class="font-bold">Title</label>
+                    <div *ngIf="!editMode" class="text-lg">{{ asset.title }}</div>
+                    <input *ngIf="editMode" pInputText [(ngModel)]="asset.title" />
+                </div>
+                <div class="field mb-3">
+                    <label class="font-bold block mb-2">Category</label>
+                    <div *ngIf="!editMode">{{ asset?.category?.name || 'Uncategorized' }}</div>
+                    <p-dropdown *ngIf="editMode" [options]="categories" [(ngModel)]="updatedCategoryId"
+                        optionLabel="name" optionValue="id" placeholder="Select Category"
+                        styleClass="w-full"></p-dropdown>
+                </div>
+
+                <div class="field mb-3">
+                    <label class="font-bold block mb-2">Description</label>
+                    <div *ngIf="!editMode" class="text-lg">{{ asset.description || 'No description' }}</div>
+                    <textarea *ngIf="editMode" pInputTextarea [(ngModel)]="asset.description" rows="5"></textarea>
+                </div>
+                <div class="field">
+                    <label class="font-bold">Content Type</label>
+                    <div class="text-lg">{{ asset.contentType }}</div>
+                </div>
+                <div class="field">
+                    <label class="font-bold">Size</label>
+                    <div class="text-lg">{{ asset.sizeBytes }} Bytes</div>
+                </div>
+                <div class="field">
+                    <label class="font-bold">Uploaded On</label>
+                    <div class="text-lg">{{ asset.uploadedOn | date:'medium' }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
